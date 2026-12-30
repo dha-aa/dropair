@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from "path";
 import os from "os"
-import startServer from "./server.js";
+import startQuickShare from "./quickshare/index.js";
 import {exec} from "child_process"
 
 const commnd = process.argv[2]
@@ -40,17 +40,11 @@ function update() {
     run(`cd ${deaultPath} && git pull && npm link`)
 }
 
-function url() {
-    // startServer() prints the URL and QR code itself.
-    startServer()
-}
-
 function help() {
    console.log(`
 Usage:
 
-    dropair             Start Dropair
-    dropair --url       Start Dropair (prints the URL and QR code)
+    dropair             Receive files from Android Quick Share into this folder
     dropair --help      Show help
     dropair --uninstall Uninstall dropair
     dropair --update    Update dropair
@@ -61,16 +55,13 @@ Usage:
 
 switch(commnd){
     case undefined:
-        startServer();
+        startQuickShare();
         break;
     case "--uninstall":
         unistall();
         break;
     case "--update":
         update();
-        break;
-    case "--url":
-        url();
         break;
     case "--help":
         help();
