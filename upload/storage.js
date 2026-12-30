@@ -12,7 +12,9 @@ const storage = multer.diskStorage({
     }
 })
 
-const upload = multer({storage:storage}).array("file");
+// Browsers send file names as UTF-8; multer reads them as latin1 by default,
+// which garbles names in Hindi and other scripts.
+const upload = multer({storage:storage, defParamCharset:"utf8"}).array("file");
 
 export {
     upload

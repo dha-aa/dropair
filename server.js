@@ -71,10 +71,13 @@ export default function startServer() {
         res.json(data)
     })
     
-    app.listen(PORT,() => {
+    const server = app.listen(PORT,() => {
         genQr(`http://${getIp()}:${PORT}`)
         console.log(`Server runing on: http://${getIp()}:${PORT}`)
     })
+    // Node drops any request that takes longer than 5 minutes by default, which
+    // cuts off big uploads on slow Wi-Fi. 0 = no limit.
+    server.requestTimeout = 0
     // return ` http://${getIp()}:${PORT}`
     
 }
